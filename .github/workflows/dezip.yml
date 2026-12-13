@@ -1,0 +1,20 @@
+name: Dezipper
+on:
+  push:
+    paths: ['.github/workflows/dezip.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  dezip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o '*.zip' -x '.github/*'
+          rm -- *.zip
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Depot Plug Design V187"
+          git push
